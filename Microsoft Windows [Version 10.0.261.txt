@@ -1,0 +1,92 @@
+Microsoft Windows [Version 10.0.26100.4484]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Chirayu Mahar>java -version
+java version "21.0.1" 2023-10-17 LTS
+Java(TM) SE Runtime Environment (build 21.0.1+12-LTS-29)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.1+12-LTS-29, mixed mode, sharing)
+
+C:\Users\Chirayu Mahar>export JAVA_HOME=/path/to/java
+'export' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_xx
+
+C:\Users\Chirayu Mahar>set PATH=%JAVA_HOME%\bin;%PATH%
+
+C:\Users\Chirayu Mahar>pip install pyspark
+Collecting pyspark
+  Downloading pyspark-4.0.0.tar.gz (434.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 434.1/434.1 MB 420.4 kB/s eta 0:00:00
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Preparing metadata (pyproject.toml) ... done
+Collecting py4j==0.10.9.9 (from pyspark)
+  Downloading py4j-0.10.9.9-py2.py3-none-any.whl.metadata (1.3 kB)
+Downloading py4j-0.10.9.9-py2.py3-none-any.whl (203 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 203.0/203.0 kB 585.9 kB/s eta 0:00:00
+Building wheels for collected packages: pyspark
+  Building wheel for pyspark (pyproject.toml) ... done
+  Created wheel for pyspark: filename=pyspark-4.0.0-py2.py3-none-any.whl size=434741340 sha256=7240bd8bc4e373b6b6dca861ad58593495f03ad6904f1ab2fdda8153629302fe
+  Stored in directory: c:\users\chirayu mahar\appdata\local\pip\cache\wheels\2d\77\9b\12660be70f7f447940a0caede37ae208b2e0d1c8487dce52a6
+Successfully built pyspark
+Installing collected packages: py4j, pyspark
+ERROR: Could not install packages due to an OSError: [WinError 5] Access is denied: 'C:\\Python312\\share\\py4j'
+Consider using the `--user` option or check the permissions.
+
+
+[notice] A new release of pip is available: 24.0 -> 25.1.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+C:\Users\Chirayu Mahar>pip install delta-spark
+Collecting delta-spark
+  Downloading delta_spark-4.0.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting pyspark>=4.0.0 (from delta-spark)
+  Using cached pyspark-4.0.0-py2.py3-none-any.whl
+Collecting importlib-metadata>=1.0.0 (from delta-spark)
+  Downloading importlib_metadata-8.7.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting zipp>=3.20 (from importlib-metadata>=1.0.0->delta-spark)
+  Downloading zipp-3.23.0-py3-none-any.whl.metadata (3.6 kB)
+Requirement already satisfied: py4j==0.10.9.9 in c:\python312\lib\site-packages (from pyspark>=4.0.0->delta-spark) (0.10.9.9)
+Downloading delta_spark-4.0.0-py3-none-any.whl (39 kB)
+Downloading importlib_metadata-8.7.0-py3-none-any.whl (27 kB)
+Downloading zipp-3.23.0-py3-none-any.whl (10 kB)
+Installing collected packages: zipp, pyspark, importlib-metadata, delta-spark
+ERROR: Could not install packages due to an OSError: [Errno 13] Permission denied: 'C:\\Python312\\Scripts\\beeline'
+Consider using the `--user` option or check the permissions.
+
+
+[notice] A new release of pip is available: 24.0 -> 25.1.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+C:\Users\Chirayu Mahar>from pyspark.sql import SparkSession
+'from' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>from delta import configure_spark_with_delta_pip
+'from' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>
+C:\Users\Chirayu Mahar>builder = SparkSession.builder \
+'builder' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>    .appName("ETL_Pipeline") \
+'.appName' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>    .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
+'.config' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>    .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+'.config' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>
+C:\Users\Chirayu Mahar>spark = configure_spark_with_delta_pip(builder).getOrCreate()
+'spark' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Chirayu Mahar>
